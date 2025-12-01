@@ -1,6 +1,6 @@
 import Foundation
 
-public struct Input {
+public struct Input: Sendable {
     public let string: String
 
     public var lines: [String] {
@@ -20,4 +20,24 @@ public struct Input {
     public var grid: Grid<Character> {
         Grid(rows: lines.map(Array.init))
     }
+}
+
+func fetchInput(num: Int) async -> Input {
+    let archiveFile = URL(fileURLWithPath: FileManager().currentDirectoryPath).appendingPathComponent("input").appendingPathComponent("input_\(num).txt")
+    if let contents = try? String(contentsOf: archiveFile, encoding: .utf8) {
+        return Input(string: contents)
+    }
+
+    let url = URL(string: "https://adventofcode.com/\(YEAR)/day/\(num)/input")!
+    print("Fetching input: \(url)")
+
+    var request = URLRequest(url: url)
+    request.addValue("github.com/p3l6/advent-of-code via swift and URLSession", forHTTPHeaderField: "User-Agent")
+    request.addValue("session=\(TOKEN)", forHTTPHeaderField: "cookie")
+    let (data, _) = try! await URLSession.shared.data(for: request)
+    let contents = String(data: data, encoding: .utf8)!
+
+    try! FileManager.default.createDirectory(at: archiveFile.deletingLastPathComponent(), withIntermediateDirectories: true)
+    try! data.write(to: archiveFile)
+    return Input(string: contents)
 }
