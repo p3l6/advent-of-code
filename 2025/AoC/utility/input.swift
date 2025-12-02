@@ -20,6 +20,17 @@ public struct Input: Sendable {
     public var grid: Grid<Character> {
         Grid(rows: lines.map(Array.init))
     }
+
+    /// Comma separated integer ranges
+    public var ranges: [ClosedRange<Int>] {
+        string
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .split(separator: ",")
+            .map {
+                let parts = $0.split(separator: "-")
+                return Int(parts.first!)!...Int(parts.last!)!
+            }
+    }
 }
 
 func fetchInput(num: Int) async -> Input {

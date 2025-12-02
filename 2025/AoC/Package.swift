@@ -8,7 +8,7 @@ let package = Package(
     targets: [
         .target(name: "Utility", path: "utility"),
         .executableTarget(name: "day1", dependencies:["Utility"], path: "day1"),
-//        .executableTarget(name: "day2", dependencies:["Utility"], path: "day2"),
+        .executableTarget(name: "day2", dependencies:["Utility"], path: "day2"),
 //        .executableTarget(name: "day3", dependencies:["Utility"], path: "day3"),
 //        .executableTarget(name: "day4", dependencies:["Utility"], path: "day4"),
 //        .executableTarget(name: "day5", dependencies:["Utility"], path: "day5"),
@@ -33,7 +33,7 @@ func day(_ input: Input) -> Answer {
 
 await run(day, X, [
     TestCase("""
-""", .one(6))
+""", .one(6)),
 ])
 
 */
