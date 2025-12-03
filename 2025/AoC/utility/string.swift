@@ -1,4 +1,5 @@
 
 public extension String {
     var ints: [Int] { split(separator: " ", omittingEmptySubsequences: true).map{Int($0)!} }
+    var digits: [Int] { map { Int(String($0))! }}
 }
