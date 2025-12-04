@@ -49,10 +49,22 @@ public class Grid<Element>: GridProtocol {
     let rowSize: Int
     let rows: Int
 
-    init(rows: [[Element]]) {
+    public init(rows: [[Element]]) {
         self.storage = Array(rows.joined())
         self.rowSize = rows.first!.count
         self.rows = rows.count
+    }
+
+    public init(repeating: Element, bounds: Loc) {
+        self.storage = Array(repeating: repeating, count: bounds.row * bounds.col)
+        self.rowSize = bounds.col
+        self.rows = bounds.row
+    }
+
+    private init(storage: [Element], rowSize: Int, rows: Int) {
+        self.storage = storage
+        self.rowSize = rowSize
+        self.rows = rows
     }
 
     public subscript (_ at: Loc) -> Element {
@@ -66,6 +78,45 @@ public class Grid<Element>: GridProtocol {
     }
 
     public func locInTopGrid(_ loc: Loc) -> Loc { loc }
+
+    public func map<newElement>(_ transform: (Element) -> newElement) -> Grid<newElement> {
+        Grid<newElement>(storage: storage.map(transform), rowSize: rowSize, rows: rows)
+    }
+
+    public func count(where matching: (Element)->Bool) -> Int {
+        storage.count(where: matching)
+    }
+
+    /// Only returns neighbors inside bounds
+    public func neighbors4(of loc: Loc) -> [Loc] {
+        var n = [Loc]()
+        if (loc.row > 0) { n.append(Loc(row: loc.row-1, col: loc.col)) }
+        if (loc.col > 0) { n.append(Loc(row: loc.row, col: loc.col-1)) }
+        if (loc.row+1 < boundary.row) { n.append(Loc(row: loc.row+1, col: loc.col)) }
+        if (loc.col+1 < boundary.col) { n.append(Loc(row: loc.row, col: loc.col+1)) }
+        return n
+    }
+
+    /// Only returns neighbors inside bounds
+    public func neighbors8(of loc: Loc) -> [Loc] {
+        var n = neighbors4(of: loc)
+        if (loc.row > 0 && loc.col > 0) { n.append(Loc(row: loc.row-1, col: loc.col-1)) }
+        if (loc.row > 0 && loc.col+1 < boundary.col) { n.append(Loc(row: loc.row-1, col: loc.col+1)) }
+        if (loc.row+1 < boundary.row && loc.col > 0) { n.append(Loc(row: loc.row+1, col: loc.col-1)) }
+        if (loc.row+1 < boundary.row && loc.col+1 < boundary.col) { n.append(Loc(row: loc.row+1, col: loc.col+1)) }
+        return n
+    }
+}
+
+public extension Grid where Element == Character {
+    func output() {
+        for row in 0..<self.boundary.row {
+            for col in 0..<self.boundary.col {
+                print(self[Loc(row: row, col: col)], terminator: "")
+            }
+            print()
+        }
+    }
 }
 
 public class SubGrid<Element>: GridProtocol {
