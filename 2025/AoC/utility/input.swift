@@ -3,6 +3,10 @@ import Foundation
 public struct Input: Sendable {
     public let string: String
 
+    public init(string: String) {
+        self.string = string
+    }
+
     public var lines: [String] {
         string.split(separator: "\n").map{ String($0.trimmingCharacters(in: .whitespacesAndNewlines)) }
     }
@@ -21,11 +25,11 @@ public struct Input: Sendable {
         Grid(rows: lines.map(Array.init))
     }
 
-    /// Comma separated integer ranges
-    public var ranges: [ClosedRange<Int>] {
+    /// Comma (or specified) separated integer ranges
+    public func ranges(separator: Character = ",") -> [ClosedRange<Int>] {
         string
             .trimmingCharacters(in: .whitespacesAndNewlines)
-            .split(separator: ",")
+            .split(separator: separator)
             .map {
                 let parts = $0.split(separator: "-")
                 return Int(parts.first!)!...Int(parts.last!)!

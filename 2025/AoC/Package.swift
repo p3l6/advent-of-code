@@ -11,7 +11,7 @@ let package = Package(
         .executableTarget(name: "day2", dependencies:["Utility"], path: "day2"),
         .executableTarget(name: "day3", dependencies:["Utility"], path: "day3"),
         .executableTarget(name: "day4", dependencies:["Utility"], path: "day4"),
-//        .executableTarget(name: "day5", dependencies:["Utility"], path: "day5"),
+        .executableTarget(name: "day5", dependencies:["Utility"], path: "day5"),
 //        .executableTarget(name: "day6", dependencies:["Utility"], path: "day6"),
 //        .executableTarget(name: "day7", dependencies:["Utility"], path: "day7"),
 //        .executableTarget(name: "day8", dependencies:["Utility"], path: "day8"),

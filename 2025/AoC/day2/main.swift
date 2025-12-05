@@ -41,7 +41,7 @@ func isExpandedInvalid(_ id: Int) -> Bool {
 }
 
 func day(_ input: Input) -> Answer {
-    let ranges = input.ranges
+    let ranges = input.ranges()
     var sumInvalids = 0
     var sumExpandedInvalids = 0
 
