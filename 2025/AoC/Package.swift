@@ -13,7 +13,7 @@ let package = Package(
         .executableTarget(name: "day4", dependencies:["Utility"], path: "day4"),
         .executableTarget(name: "day5", dependencies:["Utility"], path: "day5"),
         .executableTarget(name: "day6", dependencies:["Utility"], path: "day6"),
-//        .executableTarget(name: "day7", dependencies:["Utility"], path: "day7"),
+        .executableTarget(name: "day7", dependencies:["Utility"], path: "day7"),
 //        .executableTarget(name: "day8", dependencies:["Utility"], path: "day8"),
 //        .executableTarget(name: "day9", dependencies:["Utility"], path: "day9"),
 //        .executableTarget(name: "day10", dependencies:["Utility"], path: "day10"),
@@ -28,7 +28,8 @@ import Foundation
 import Utility
 
 func day(_ input: Input) -> Answer {
-    return .one(stuff)
+    let lines = input.lines
+    return .one(lines.count)
 }
 
 await run(day, X, [

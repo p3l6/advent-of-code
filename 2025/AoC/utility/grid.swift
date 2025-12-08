@@ -1,11 +1,16 @@
 import Foundation
 
 public struct Loc: Hashable {
-    let row, col: Int
+    public let row, col: Int
     public init(row: Int, col: Int) {
         self.row = row
         self.col = col
     }
+
+    public var up: Loc { Loc(row: row-1, col: col) }
+    public var down: Loc { Loc(row: row+1, col: col) }
+    public var left: Loc { Loc(row: row, col: col-1) }
+    public var right: Loc { Loc(row: row, col: col+1) }
 }
 
 public protocol GridProtocol<Element> {
@@ -77,6 +82,10 @@ public class Grid<Element>: GridProtocol {
         Loc(row: rows, col: rowSize)
     }
 
+    public func inBounds(_ loc: Loc) -> Bool {
+        loc.row >= 0 && loc.row < rows && loc.col >= 0 && loc.col < rowSize
+    }
+
     public func locInTopGrid(_ loc: Loc) -> Loc { loc }
 
     public func map<newElement>(_ transform: (Element) -> newElement) -> Grid<newElement> {
@@ -116,6 +125,13 @@ public extension Grid where Element == Character {
             }
             print()
         }
+    }
+}
+
+public extension Grid where Element: Equatable {
+    func first(_ matching: Element) -> Loc {
+        let absIndex = storage.firstIndex(where: { matching == $0 })!
+        return Loc(row: absIndex / rowSize, col: absIndex % rowSize)
     }
 }
 
