@@ -4,7 +4,7 @@ import PackageDescription
 
 let config = Target.target(name: "Config", dependencies:[.product(name: "AocCore", package: "AocCore")], path: "config")
 
-let days = (1...1).map { x in
+let days = (1...2).map { x in
     Target.executableTarget(name: "day\(x)", dependencies:["Config"], path: "day\(x)")
 }
 
