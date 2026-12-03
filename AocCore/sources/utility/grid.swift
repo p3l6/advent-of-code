@@ -1,6 +1,7 @@
 import Foundation
 
-public struct Loc: Hashable {
+@DebugDescription
+public struct Loc: Hashable, CustomDebugStringConvertible {
     public let row, col: Int
     public init(row: Int, col: Int) {
         self.row = row
@@ -11,6 +12,8 @@ public struct Loc: Hashable {
     public var down: Loc { Loc(row: row+1, col: col) }
     public var left: Loc { Loc(row: row, col: col-1) }
     public var right: Loc { Loc(row: row, col: col+1) }
+
+    public var debugDescription: String { "r \(row) c \(col)"}
 }
 
 public protocol GridProtocol<Element> {
@@ -94,6 +97,16 @@ public class Grid<Element>: GridProtocol {
 
     public func count(where matching: (Element)->Bool) -> Int {
         storage.count(where: matching)
+    }
+
+    public func allLocations(where matching: (Element)->Bool) -> [Loc] {
+        var locations = [Loc]()
+        for (loc, element) in self.iterator() {
+            if matching(element) {
+                locations.append(loc)
+            }
+        }
+        return locations
     }
 
     /// Only returns neighbors inside bounds
